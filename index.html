@@ -9,8 +9,11 @@
   <meta name="keywords" content="Jai Vighneshwar, Jai Vighneshwar Jayakumar, j.ai, Embedded AI, Computer Vision, ADAS, Camera Systems, Video Engineering, Technical Product Consulting, Germany" />
   <meta name="author" content="Jai Vighneshwar Jayakumar" />
 
+  <link rel="canonical" href="https://jaivighneshwar.github.io/j.ai/" />
+
   <!-- Open Graph / Social Sharing -->
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://jaivighneshwar.github.io/j.ai/" />
   <meta property="og:title" content="j.ai — Jai Vighneshwar | From AI Concepts to Intelligent Products" />
   <meta property="og:description" content="Embedded AI | Computer Vision | Intelligent Product Engineering. Bridging advanced technology, embedded engineering, and product innovation." />
   <meta property="og:site_name" content="j.ai" />
@@ -995,11 +998,11 @@
       brand: "j.ai",
       headline: "Embedded AI | Computer Vision | Intelligent Product Engineering",
       location: "Germany",
-      publishedUrl: "", // e.g. "https://yourusername.github.io/j-ai/"
-      linkedin: "",     // e.g. "https://www.linkedin.com/in/your-handle"
-      email: "",        // e.g. "jai@example.com"
-      phone: "",        // Optional: e.g. "+49 170 0000000"
-      whatsapp: "",     // Optional: digits with country code, e.g. "491700000000"
+      publishedUrl: "https://jaivighneshwar.github.io/j.ai/",
+      linkedin: "https://www.linkedin.com/in/jaiv",
+      email: "jaivighneshwar.j@gmail.com",
+      phones: ["+4915175837703", "+918438804491"],
+      whatsapp: "4915175837703",
       github: "",       // Optional: e.g. "https://github.com/yourusername"
       portfolio: ""     // Optional: e.g. "https://..."
     };
@@ -1118,7 +1121,11 @@
       if (SITE_CONFIG.portfolio) {
         extras.push(`<a href="${SITE_CONFIG.portfolio}" target="_blank" rel="noopener noreferrer" class="hover:text-accent-blue transition">Portfolio</a>`);
       }
-      if (SITE_CONFIG.phone) {
+      if (Array.isArray(SITE_CONFIG.phones)) {
+        SITE_CONFIG.phones.forEach((p) => {
+          if (p) extras.push(`<a href="tel:${p}" class="hover:text-accent-blue transition">${p}</a>`);
+        });
+      } else if (SITE_CONFIG.phone) {
         extras.push(`<a href="tel:${SITE_CONFIG.phone}" class="hover:text-accent-blue transition">${SITE_CONFIG.phone}</a>`);
       }
       optionalRow.innerHTML = extras.join('<span class="text-slate-600">•</span>');
@@ -1135,7 +1142,13 @@
         `ADR;TYPE=WORK:;;;${SITE_CONFIG.location};;;`
       ];
       if (SITE_CONFIG.email) lines.push(`EMAIL;TYPE=INTERNET:${SITE_CONFIG.email}`);
-      if (SITE_CONFIG.phone) lines.push(`TEL;TYPE=CELL:${SITE_CONFIG.phone}`);
+      if (Array.isArray(SITE_CONFIG.phones)) {
+        SITE_CONFIG.phones.forEach((p) => {
+          if (p) lines.push(`TEL;TYPE=CELL:${p}`);
+        });
+      } else if (SITE_CONFIG.phone) {
+        lines.push(`TEL;TYPE=CELL:${SITE_CONFIG.phone}`);
+      }
       if (SITE_CONFIG.publishedUrl) lines.push(`URL:${SITE_CONFIG.publishedUrl}`);
       if (SITE_CONFIG.linkedin) lines.push(`URL;TYPE=LinkedIn:${SITE_CONFIG.linkedin}`);
       lines.push("NOTE:j.ai — Embedded AI | Computer Vision | Intelligent Product Engineering");
