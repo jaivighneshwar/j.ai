@@ -1,0 +1,1355 @@
+```html
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>j.ai — Jai Vighneshwar | Embedded AI &amp; Intelligent Product Engineering</title>
+  <meta name="description" content="Personal website and digital business card of Jai Vighneshwar (j.ai) — Embedded AI, Computer Vision, Camera &amp; Video Systems, and Intelligent Product Engineering." />
+  <meta name="keywords" content="Jai Vighneshwar, Jai Vighneshwar Jayakumar, j.ai, Embedded AI, Computer Vision, ADAS, Camera Systems, Video Engineering, Technical Product Consulting, Germany" />
+  <meta name="author" content="Jai Vighneshwar Jayakumar" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="j.ai — Jai Vighneshwar | From AI Concepts to Intelligent Products" />
+  <meta property="og:description" content="Embedded AI | Computer Vision | Intelligent Product Engineering. Bridging advanced technology, embedded engineering, and product innovation." />
+  <meta property="og:site_name" content="j.ai" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="j.ai — Jai Vighneshwar" />
+  <meta name="twitter:description" content="From AI Concepts to Intelligent Products. Embedded AI, Computer Vision &amp; Intelligent Product Engineering." />
+  <meta name="theme-color" content="#0B1220" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: '#0B1220',
+              900: '#111C30',
+              800: '#172540',
+              700: '#1E3052'
+            },
+            accent: {
+              blue: '#38BDF8',
+              cyan: '#22D3EE'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Icons & QR Code Library -->
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <style>
+    body {
+      background-color: #0B1220;
+      color: #F8FAFC;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .bg-grid-subtle {
+      background-image:
+        linear-gradient(to right, rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    .glass-card {
+      background: rgba(17, 28, 48, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      backdrop-filter: blur(12px);
+      transition: border-color 0.25s ease, transform 0.25s ease, background-color 0.25s ease;
+    }
+
+    .glass-card:hover {
+      border-color: rgba(56, 189, 248, 0.38);
+      background: rgba(17, 28, 48, 0.92);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-navy-950 text-slate-50 selection:bg-accent-blue/30 selection:text-white">
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-40 border-b border-slate-800/70 bg-navy-950/85 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
+      <a href="#top" class="flex items-center gap-2.5 text-xl font-bold tracking-tight text-slate-50 focus:outline-none">
+        <span>j<span class="text-accent-blue">.</span>ai</span>
+        <span class="hidden rounded-full border border-slate-700/80 bg-navy-900 px-2.5 py-0.5 font-mono text-[11px] font-medium text-slate-300 sm:inline-block">Jai Vighneshwar</span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav aria-label="Primary" class="hidden items-center gap-6 text-sm font-medium text-slate-300 lg:flex">
+        <a href="#about" class="transition hover:text-accent-blue">About</a>
+        <a href="#expertise" class="transition hover:text-accent-blue">Expertise</a>
+        <a href="#experience" class="transition hover:text-accent-blue">Experience</a>
+        <a href="#services" class="transition hover:text-accent-blue">Services</a>
+        <a href="#process" class="transition hover:text-accent-blue">How I Work</a>
+        <a href="#contact" class="transition hover:text-accent-blue">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <button type="button" id="openCardHeaderBtn" class="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-navy-900 px-3 py-2 text-xs font-medium text-slate-200 transition hover:border-accent-blue/50 hover:text-white sm:text-sm">
+          <i data-lucide="qr-code" class="h-4 w-4 text-accent-blue"></i>
+          <span class="hidden sm:inline">Digital Card</span>
+        </button>
+        <a href="#contact" class="hidden rounded-lg bg-accent-blue px-3.5 py-2 text-xs font-semibold text-navy-950 transition hover:bg-accent-cyan sm:inline-flex sm:text-sm">
+          Let's Connect
+        </a>
+        <button type="button" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false" class="inline-flex items-center justify-center rounded-lg border border-slate-800 bg-navy-900 p-2 text-slate-300 hover:text-white lg:hidden">
+          <i data-lucide="menu" class="h-5 w-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="hidden border-t border-slate-800/80 bg-navy-950 px-4 py-4 lg:hidden">
+      <div class="flex flex-col gap-3 text-sm font-medium text-slate-300">
+        <a href="#about" class="mobile-nav-link rounded-md px-2 py-1.5 hover:bg-navy-900 hover:text-white">About</a>
+        <a href="#expertise" class="mobile-nav-link rounded-md px-2 py-1.5 hover:bg-navy-900 hover:text-white">Expertise</a>
+        <a href="#experience" class="mobile-nav-link rounded-md px-2 py-1.5 hover:bg-navy-900 hover:text-white">Featured Experience</a>
+        <a href="#services" class="mobile-nav-link rounded-md px-2 py-1.5 hover:bg-navy-900 hover:text-white">Services</a>
+        <a href="#industries" class="mobile-nav-link rounded-md px-2 py-1.5 hover:bg-navy-900 hover:text-white">Industries</a>
+        <a href="#process" class="mobile-nav-link rounded-md px-2 py-1.5 hover:bg-navy-900 hover:text-white">How I Work</a>
+        <a href="#interests" class="mobile-nav-link rounded-md px-2 py-1.5 hover:bg-navy-900 hover:text-white">What Drives Me</a>
+        <a href="#contact" class="mobile-nav-link rounded-md bg-accent-blue/10 px-2 py-2 font-semibold text-accent-blue">Let's Connect</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 1. HERO SECTION -->
+    <section class="relative overflow-hidden bg-grid-subtle border-b border-slate-800/60">
+      <div class="pointer-events-none absolute -top-28 right-0 h-96 w-96 rounded-full bg-accent-blue/10 blur-3xl"></div>
+      <div class="pointer-events-none absolute -bottom-24 left-0 h-80 w-80 rounded-full bg-accent-cyan/10 blur-3xl"></div>
+
+      <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:py-28">
+        <div class="grid items-center gap-10 lg:grid-cols-12">
+          <div class="lg:col-span-8">
+            <div class="mb-5 inline-flex items-center gap-2.5 rounded-full border border-accent-blue/25 bg-navy-900/90 px-3.5 py-1.5 text-xs font-medium text-slate-200">
+              <span class="h-2 w-2 rounded-full bg-accent-cyan"></span>
+              <span class="font-mono tracking-tight">j<span class="text-accent-blue">.</span>ai</span>
+              <span class="text-slate-500">•</span>
+              <span>Jai Vighneshwar</span>
+              <span class="text-slate-500">•</span>
+              <span class="text-slate-300">Germany</span>
+            </div>
+
+            <h1 class="text-3xl font-extrabold tracking-tight text-slate-50 sm:text-5xl lg:text-[3.35rem] lg:leading-[1.12]">
+              From AI Concepts to <span class="bg-gradient-to-r from-accent-blue to-accent-cyan bg-clip-text text-transparent">Intelligent Products</span>.
+            </h1>
+
+            <p class="mt-4 font-mono text-xs font-medium tracking-wide text-accent-blue sm:text-sm">
+              Embedded AI &nbsp;|&nbsp; Computer Vision &nbsp;|&nbsp; Intelligent Product Engineering
+            </p>
+
+            <p class="mt-5 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
+              Bridging advanced technology, embedded engineering and product innovation to create intelligent real-world solutions.
+            </p>
+
+            <div class="mt-8 flex flex-wrap items-center gap-3.5">
+              <a href="#contact" class="inline-flex items-center gap-2 rounded-xl bg-accent-blue px-5 py-3 text-sm font-semibold text-navy-950 shadow-lg shadow-accent-blue/15 transition hover:bg-accent-cyan">
+                <span>Let's Connect</span>
+                <i data-lucide="arrow-right" class="h-4 w-4"></i>
+              </a>
+              <a href="#expertise" class="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-navy-900/90 px-5 py-3 text-sm font-semibold text-slate-100 transition hover:border-accent-blue/50 hover:text-white">
+                <span>Explore My Expertise</span>
+              </a>
+              <button type="button" id="openCardHeroBtn" class="inline-flex items-center gap-2 rounded-xl border border-slate-800 bg-navy-950/80 px-4 py-3 text-sm font-medium text-slate-300 transition hover:border-slate-600 hover:text-white">
+                <i data-lucide="contact" class="h-4 w-4 text-accent-cyan"></i>
+                <span>Business Card &amp; QR</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Compact Digital Identity Summary Card -->
+          <div class="lg:col-span-4">
+            <div class="glass-card rounded-2xl p-6 shadow-xl">
+              <div class="flex items-start justify-between gap-4 border-b border-slate-800 pb-4">
+                <div>
+                  <div class="text-2xl font-bold tracking-tight text-white">j<span class="text-accent-blue">.</span>ai</div>
+                  <p class="mt-1 text-xs text-slate-400">Jai + Artificial Intelligence</p>
+                </div>
+                <span class="rounded-md border border-accent-blue/30 bg-accent-blue/10 px-2.5 py-1 font-mono text-[11px] font-medium text-accent-blue">
+                  Digital Card
+                </span>
+              </div>
+
+              <div class="mt-4 space-y-3 text-sm">
+                <div>
+                  <p class="font-semibold text-slate-100">Jai Vighneshwar Jayakumar</p>
+                  <p class="text-xs text-slate-400">Automotive Technology &amp; Embedded AI</p>
+                </div>
+                <p class="text-xs leading-relaxed text-slate-300">
+                  Engineering intelligence into real-world products — exploring independent technical consulting, architecture, prototyping, and product development support.
+                </p>
+                <div class="grid grid-cols-2 gap-2 pt-2">
+                  <button type="button" class="download-vcf-btn inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-700 bg-navy-950 px-3 py-2 text-xs font-medium text-slate-200 transition hover:border-accent-blue/50 hover:text-white">
+                    <i data-lucide="download" class="h-3.5 w-3.5 text-accent-blue"></i>
+                    <span>Save .vcf</span>
+                  </button>
+                  <button type="button" id="openCardMiniBtn" class="inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-700 bg-navy-950 px-3 py-2 text-xs font-medium text-slate-200 transition hover:border-accent-cyan/50 hover:text-white">
+                    <i data-lucide="qr-code" class="h-3.5 w-3.5 text-accent-cyan"></i>
+                    <span>QR View</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ABOUT ME & PROFESSIONAL EXPERIENCE -->
+    <section id="about" class="reveal border-b border-slate-800/60 py-16 sm:py-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="grid gap-10 lg:grid-cols-12">
+          <!-- About Narrative -->
+          <div class="lg:col-span-6">
+            <p class="font-mono text-xs font-semibold uppercase tracking-widest text-accent-blue">About Me</p>
+            <h2 class="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">
+              Building Intelligent Systems for Real-World Constraints
+            </h2>
+
+            <div class="mt-5 space-y-4 text-sm leading-relaxed text-slate-300 sm:text-base">
+              <p>
+                I'm <strong class="font-semibold text-white">Jai Vighneshwar</strong>, an automotive technology professional passionate about building intelligent systems that solve real-world problems. My experience spans embedded software, camera and video technologies, advanced driver assistance systems, technical architecture, and AI-driven product innovation.
+              </p>
+              <p>
+                I enjoy transforming ambitious technical ideas into working demonstrations and practical product capabilities. Through <strong class="font-semibold text-white">j<span class="text-accent-blue">.</span>ai</strong>, I'm exploring opportunities to collaborate with businesses developing the next generation of intelligent products.
+              </p>
+            </div>
+
+            <!-- Expandable Detailed About Me -->
+            <div class="mt-5">
+              <button type="button" id="toggleAboutBtn" aria-expanded="false" class="inline-flex items-center gap-2 text-sm font-semibold text-accent-blue transition hover:text-accent-cyan">
+                <span id="toggleAboutLabel">Read full career narrative</span>
+                <i data-lucide="chevron-down" id="toggleAboutIcon" class="h-4 w-4 transition-transform"></i>
+              </button>
+
+              <div id="detailedAbout" class="mt-4 hidden space-y-3.5 rounded-xl border border-slate-800 bg-navy-900/60 p-5 text-sm leading-relaxed text-slate-300">
+                <p>
+                  My professional journey has been shaped by a passion for engineering, innovation, and product development. At <strong class="font-medium text-slate-100">Robert Bosch GmbH</strong>, I have worked across automotive embedded systems, camera technologies, video processing, ADAS, and parking applications.
+                </p>
+                <p>
+                  My responsibilities have evolved from hands-on technical leadership and system development toward product ownership, technical strategy, innovation, and customer-facing demonstrations. I have contributed to the development of sophisticated automotive camera and video systems, including 3D Surround View, Drive Video Recorder capabilities, and remote visualization.
+                </p>
+                <p>
+                  More recently, my work has focused on exploring how advanced AI technologies can enable new automotive product capabilities—combining computer vision, embedded computing, and AI-based reasoning to develop practical intelligent systems. What motivates me most is the journey from an idea to a working prototype, and eventually toward a product that delivers meaningful customer value.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Career Timeline at Robert Bosch GmbH -->
+          <div class="lg:col-span-6">
+            <div class="glass-card rounded-2xl p-6 sm:p-7">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-4">
+                <div>
+                  <p class="font-mono text-xs uppercase tracking-wider text-accent-cyan">Career Experience</p>
+                  <h3 class="mt-1 text-lg font-bold text-white">Robert Bosch GmbH</h3>
+                  <p class="text-xs text-slate-400">Automotive Technology, ADAS, Embedded Systems &amp; Parking</p>
+                </div>
+                <span class="rounded-full border border-slate-700 bg-navy-950 px-3 py-1 text-[11px] font-medium text-slate-300">
+                  Industry Career
+                </span>
+              </div>
+
+              <div class="mt-6 space-y-6 border-l border-slate-700/80 pl-5">
+                <!-- Role 1 (Latest) -->
+                <div class="relative">
+                  <span class="absolute -left-[25px] top-1.5 h-2.5 w-2.5 rounded-full bg-accent-cyan ring-4 ring-navy-900"></span>
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h4 class="text-sm font-semibold text-white">AI Innovation and Product Demonstration</h4>
+                    <span class="font-mono text-xs text-accent-cyan">From July 2025</span>
+                  </div>
+                  <p class="mt-1.5 text-xs leading-relaxed text-slate-300">
+                    Steering AI-based parking innovation demonstrators, exploring vision-language models for environmental interpretation, connecting camera perception with AI reasoning, evaluating latency/deployment trade-offs, and presenting concepts to stakeholders.
+                  </p>
+                  <p class="mt-1.5 text-[11px] text-slate-400 italic">
+                    Focus: Research &amp; innovation demonstrators (distinct from commercially deployed or safety-certified production features).
+                  </p>
+                </div>
+
+                <!-- Role 2 -->
+                <div class="relative">
+                  <span class="absolute -left-[25px] top-1.5 h-2.5 w-2.5 rounded-full bg-accent-blue ring-4 ring-navy-900"></span>
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h4 class="text-sm font-semibold text-white">Product Owner: Parking Platform and Video Systems</h4>
+                    <span class="font-mono text-xs text-slate-400">Subsequent Role</span>
+                  </div>
+                  <p class="mt-1.5 text-xs leading-relaxed text-slate-300">
+                    Product ownership of automotive video recording capabilities, requirements and feature definition, technical prioritization, and coordination across software, system, and customer-facing teams.
+                  </p>
+                  <div class="mt-2 flex flex-wrap gap-1.5">
+                    <span class="rounded bg-navy-950 px-2 py-0.5 text-[11px] text-slate-300">Drive Video Recorder</span>
+                    <span class="rounded bg-navy-950 px-2 py-0.5 text-[11px] text-slate-300">Ring-Buffer &amp; File Recording</span>
+                    <span class="rounded bg-navy-950 px-2 py-0.5 text-[11px] text-slate-300">Network Streaming &amp; Cloud Transfer</span>
+                    <span class="rounded bg-navy-950 px-2 py-0.5 text-[11px] text-slate-300">Remote Surround View</span>
+                  </div>
+                </div>
+
+                <!-- Role 3 -->
+                <div class="relative">
+                  <span class="absolute -left-[25px] top-1.5 h-2.5 w-2.5 rounded-full bg-slate-500 ring-4 ring-navy-900"></span>
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h4 class="text-sm font-semibold text-white">Technical Lead: ADAS 3D Surround View Systems</h4>
+                    <span class="font-mono text-xs text-slate-400">Apr 2020 – Jul 2022</span>
+                  </div>
+                  <p class="mt-1.5 text-xs leading-relaxed text-slate-300">
+                    Technical leadership for automotive 3D Surround View systems, camera-based visualization, embedded video processing, software architecture, system integration, and cross-functional engineering problem-solving.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. TECHNICAL EXPERTISE (6 CATEGORIES) -->
+    <section id="expertise" class="reveal border-b border-slate-800/60 bg-navy-900/35 py-16 sm:py-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="max-w-2xl">
+          <p class="font-mono text-xs font-semibold uppercase tracking-widest text-accent-blue">Technical Expertise</p>
+          <h2 class="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">
+            Core Capabilities &amp; Technical Focus
+          </h2>
+          <p class="mt-3 text-sm text-slate-400">
+            Areas spanning hands-on professional experience, architectural leadership, and active technical exploration.
+          </p>
+        </div>
+
+        <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <!-- A. Embedded Systems -->
+          <div class="glass-card rounded-2xl p-6">
+            <div class="flex items-center gap-3">
+              <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-accent-blue/10 text-accent-blue">
+                <i data-lucide="cpu" class="h-5 w-5"></i>
+              </div>
+              <h3 class="text-base font-semibold text-white">Embedded Systems</h3>
+            </div>
+            <ul class="mt-4 space-y-1.5 text-sm text-slate-300">
+              <li>Embedded Linux &amp; QNX</li>
+              <li>C++ &amp; Embedded Software Architecture</li>
+              <li>Hardware-Software Integration</li>
+              <li>Qualcomm-Based Computing Platforms</li>
+              <li>Performance Optimization</li>
+            </ul>
+          </div>
+
+          <!-- B. Camera and Video Systems -->
+          <div class="glass-card rounded-2xl p-6">
+            <div class="flex items-center gap-3">
+              <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-accent-cyan/10 text-accent-cyan">
+                <i data-lucide="video" class="h-5 w-5"></i>
+              </div>
+              <h3 class="text-base font-semibold text-white">Camera &amp; Video Systems</h3>
+            </div>
+            <ul class="mt-4 space-y-1.5 text-sm text-slate-300">
+              <li>Multi-Camera Integration &amp; Visualization</li>
+              <li>Video Processing Pipelines</li>
+              <li>Video Encoding &amp; Decoding</li>
+              <li>Video Recording Architectures</li>
+              <li>Network Video Streaming &amp; Remote View</li>
+            </ul>
+          </div>
+
+          <!-- C. Artificial Intelligence -->
+          <div class="glass-card rounded-2xl p-6">
+            <div class="flex items-center gap-3">
+              <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-accent-blue/10 text-accent-blue">
+                <i data-lucide="sparkles" class="h-5 w-5"></i>
+              </div>
+              <h3 class="text-base font-semibold text-white">Artificial Intelligence</h3>
+            </div>
+            <ul class="mt-4 space-y-1.5 text-sm text-slate-300">
+              <li>Computer Vision &amp; AI-Based Perception</li>
+              <li>Edge AI &amp; Intelligent Sensing</li>
+              <li>Vision-Language Models (VLMs)</li>
+              <li>AI Model Integration &amp; Prototyping</li>
+            </ul>
+          </div>
+
+          <!-- D. Automotive and ADAS -->
+          <div class="glass-card rounded-2xl p-6">
+            <div class="flex items-center gap-3">
+              <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-accent-cyan/10 text-accent-cyan">
+                <i data-lucide="car" class="h-5 w-5"></i>
+              </div>
+              <h3 class="text-base font-semibold text-white">Automotive &amp; ADAS</h3>
+            </div>
+            <ul class="mt-4 space-y-1.5 text-sm text-slate-300">
+              <li>Advanced Driver Assistance Systems</li>
+              <li>Parking Technologies</li>
+              <li>3D Surround View Systems</li>
+              <li>Vehicle Camera Systems</li>
+              <li>Automotive Embedded Platforms &amp; Integration</li>
+            </ul>
+          </div>
+
+          <!-- E. Product Engineering -->
+          <div class="glass-card rounded-2xl p-6">
+            <div class="flex items-center gap-3">
+              <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-accent-blue/10 text-accent-blue">
+                <i data-lucide="layers" class="h-5 w-5"></i>
+              </div>
+              <h3 class="text-base font-semibold text-white">Product Engineering</h3>
+            </div>
+            <ul class="mt-4 space-y-1.5 text-sm text-slate-300">
+              <li>Technical Product Ownership</li>
+              <li>Product Requirements &amp; Roadmaps</li>
+              <li>System Architecture &amp; Feasibility</li>
+              <li>Prototyping &amp; Cross-Functional Coordination</li>
+            </ul>
+          </div>
+
+          <!-- F. Innovation -->
+          <div class="glass-card rounded-2xl p-6">
+            <div class="flex items-center gap-3">
+              <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-accent-cyan/10 text-accent-cyan">
+                <i data-lucide="lightbulb" class="h-5 w-5"></i>
+              </div>
+              <h3 class="text-base font-semibold text-white">Innovation</h3>
+            </div>
+            <ul class="mt-4 space-y-1.5 text-sm text-slate-300">
+              <li>Emerging Technology Exploration</li>
+              <li>AI Product Concepts &amp; Rapid Demonstrators</li>
+              <li>Customer Demonstrations</li>
+              <li>Technical Storytelling &amp; Research-to-Product</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. FEATURED TECHNICAL EXPERIENCE (PORTFOLIO) -->
+    <section id="experience" class="reveal border-b border-slate-800/60 py-16 sm:py-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div>
+            <p class="font-mono text-xs font-semibold uppercase tracking-widest text-accent-blue">Featured Technical Experience</p>
+            <h2 class="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">
+              Selected Systems, Architecture &amp; Demonstrators
+            </h2>
+          </div>
+          <p class="text-xs text-slate-400">Click any card to inspect technical scope and context</p>
+        </div>
+
+        <div class="mt-10 grid gap-6 md:grid-cols-2">
+          <!-- Project 1 -->
+          <article class="glass-card flex flex-col justify-between rounded-2xl p-6">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-xs font-medium text-accent-cyan">AI Innovation | Computer Vision</span>
+                <span class="rounded-full border border-accent-cyan/30 bg-accent-cyan/10 px-2.5 py-0.5 text-[11px] font-medium text-accent-cyan">Innovation Demonstrator</span>
+              </div>
+              <h3 class="mt-3 text-lg font-bold text-white">AI-Enabled Map-Free Parking Exploration</h3>
+              <p class="mt-2 text-sm leading-relaxed text-slate-300">
+                Exploration of an AI-enabled automotive parking demonstrator interpreting unfamiliar environments using camera information and vision-language reasoning.
+              </p>
+              <div class="mt-4 flex flex-wrap gap-1.5">
+                <span class="rounded-md bg-navy-950 px-2.5 py-1 text-xs text-slate-300">Vision-Language Models</span>
+                <span class="rounded-md bg-navy-950 px-2.5 py-1 text-xs text-slate-300">Waypoint Intent</span>
+                <span class="rounded-md bg-navy-950 px-2.5 py-1 text-xs text-slate-300">Onboard vs. Cloud AI</span>
+              </div>
+            </div>
+            <div class="mt-5 flex items-center justify-between border-t border-slate-800 pt-4">
+              <span class="text-xs text-slate-400">Research &amp; demonstrator scope</span>
+              <button type="button" data-project="0" class="project-detail-btn inline-flex items-center gap-1.5 text-xs font-semibold text-accent-blue transition hover:text-accent-cyan">
+                <span>View Details</span>
+                <i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i>
+              </button>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="glass-card flex flex-col justify-between rounded-2xl p-6">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-xs font-medium text-accent-blue">Embedded Systems | Video Engineering</span>
+              </div>
+              <h3 class="mt-3 text-lg font-bold text-white">Automotive Drive Video Recorder</h3>
+              <p class="mt-2 text-sm leading-relaxed text-slate-300">
+                Experience developing and owning automotive video recording capabilities involving multi-camera streams, compression, storage, and connectivity.
+              </p>
+              <div class="mt-4 flex flex-wrap gap-1.5">
+                <span class="rounded-md bg-navy-950 px-2.5 py-1 text-xs text-slate-300">Encode / Decode</span>
+                <span class="rounded-md bg-navy-950 px-2.5 py-1 text-xs text-slate-300">Ring-Buffer Storage</span>
+                <span class="rounded-md bg-navy-950 px-2.5 py-1 text-xs text-slate-300">Network Streaming</span>
+              </div>
+            </div>
+            <div class="mt-5 flex items-center justify-between border-t border-slate-800 pt-4">
+              <span class="text-xs text-slate-400">Fleet, industrial &amp; vehicle systems</span>
+              <button type="button" data-project="1" class="project-detail-btn inline-flex items-center gap-1.5 text-xs font-semibold text-accent-blue transition hover:text-accent-cyan">
+                <span>View Details</span>
+                <i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i>
+              </button>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article class="glass-card flex flex-col justify-between rounded-2xl p-6">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-xs font-medium text-accent-blue">Automotive Vision | Embedded Graphics</span>
+              </div>
+              <h3 class="mt-3 text-lg font-bold text-white">3D Surround View Systems</h3>
+              <p class="mt-2 text-sm leading-relaxed text-slate-300">
+                Technical leadership experience in automotive camera visualization and 3D Surround View systems across multi-camera embedded platforms.
+              </p>
+              <div class="mt-4 flex flex-wrap gap-1.5">
+                <span class="rounded-md bg-navy-950 px-2.5 py-1 text-xs text-slate-300">Multi-Camera Systems</span>
+                <span class="rounded-md bg-navy-950 px-2.5 py-1 text-xs text-slate-300">Embedded Visualization</span>
+                <span class="rounded-md bg-navy-950 px-2.5 py-1 text-xs text-slate-300">Performance Optimization</span>
+              </div>
+            </div>
+            <div class="mt-5 flex items-center justify-between border-t border-slate-800 pt-4">
+              <span class="text-xs text-slate-400">Robotics, machinery &amp; mobility</span>
+              <button type="button" data-project="2" class="project-detail-btn inline-flex items-center gap-1.5 text-xs font-semibold text-accent-blue transition hover:text-accent-cyan">
+                <span>View Details</span>
+                <i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i>
+              </button>
+            </div>
+          </article>
+
+          <!-- Project 4 -->
+          <article class="glass-card flex flex-col justify-between rounded-2xl p-6">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-xs font-medium text-accent-cyan">Innovation | Prototyping | Product Strategy</span>
+              </div>
+              <h3 class="mt-3 text-lg font-bold text-white">Technology Demonstrations &amp; Innovation</h3>
+              <p class="mt-2 text-sm leading-relaxed text-slate-300">
+                Contributing to technical demonstrations and customer presentations associated with CES 2023, CES 2024, CES 2025, and Bosch Experience Days.
+              </p>
+              <div class="mt-4 flex flex-wrap gap-1.5">
+                <span class="rounded-md bg-navy-950 px-2.5 py-1 text-xs text-slate-300">Rapid Prototyping</span>
+                <span class="rounded-md bg-navy-950 px-2.5 py-1 text-xs text-slate-300">Product Storytelling</span>
+                <span class="rounded-md bg-navy-950 px-2.5 py-1 text-xs text-slate-300">Customer Engagement</span>
+              </div>
+            </div>
+            <div class="mt-5 flex items-center justify-between border-t border-slate-800 pt-4">
+              <span class="text-xs text-slate-400">Team-based showcase contributions</span>
+              <button type="button" data-project="3" class="project-detail-btn inline-flex items-center gap-1.5 text-xs font-semibold text-accent-blue transition hover:text-accent-cyan">
+                <span>View Details</span>
+                <i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SERVICES EXPLORED THROUGH j.ai -->
+    <section id="services" class="reveal border-b border-slate-800/60 bg-navy-900/35 py-16 sm:py-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="max-w-3xl">
+          <p class="font-mono text-xs font-semibold uppercase tracking-widest text-accent-cyan">Services Explored Through j<span class="text-accent-blue">.</span>ai</p>
+          <h2 class="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">
+            Intelligent Technology. Practical Engineering.
+          </h2>
+          <p class="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
+            I am exploring opportunities to collaborate with businesses that want to introduce intelligent capabilities into their products, evaluate new technologies, or accelerate specialized engineering development.
+          </p>
+        </div>
+
+        <div class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <!-- Service 1 -->
+          <div class="glass-card rounded-2xl p-6">
+            <div class="font-mono text-xs text-accent-blue">01</div>
+            <h3 class="mt-2 text-base font-bold text-white">Embedded AI &amp; Edge Computing</h3>
+            <ul class="mt-3 space-y-1.5 text-xs leading-relaxed text-slate-300">
+              <li>• Edge AI feasibility assessment</li>
+              <li>• Hardware and software architecture</li>
+              <li>• AI model deployment strategy</li>
+              <li>• Embedded inference performance evaluation</li>
+              <li>• Low-power vision architecture</li>
+              <li>• Technical integration support</li>
+            </ul>
+            <p class="mt-4 border-t border-slate-800 pt-3 text-[11px] text-slate-400">
+              <strong class="text-slate-200">Ideal for:</strong> Industrial equipment manufacturers, robotics startups &amp; embedded product companies.
+            </p>
+          </div>
+
+          <!-- Service 2 -->
+          <div class="glass-card rounded-2xl p-6">
+            <div class="font-mono text-xs text-accent-cyan">02</div>
+            <h3 class="mt-2 text-base font-bold text-white">Computer Vision &amp; Intelligent Camera Systems</h3>
+            <ul class="mt-3 space-y-1.5 text-xs leading-relaxed text-slate-300">
+              <li>• Camera-based product concepts</li>
+              <li>• Video analytics architecture</li>
+              <li>• Visual inspection feasibility</li>
+              <li>• Camera integration &amp; streaming</li>
+              <li>• Video recording &amp; intelligent monitoring</li>
+            </ul>
+            <p class="mt-4 border-t border-slate-800 pt-3 text-[11px] text-slate-400">
+              <strong class="text-slate-200">Ideal for:</strong> Manufacturing companies, automation providers &amp; intelligent equipment makers.
+            </p>
+          </div>
+
+          <!-- Service 3 -->
+          <div class="glass-card rounded-2xl p-6">
+            <div class="font-mono text-xs text-accent-blue">03</div>
+            <h3 class="mt-2 text-base font-bold text-white">AI Prototyping &amp; Proof of Concept</h3>
+            <ul class="mt-3 space-y-1.5 text-xs leading-relaxed text-slate-300">
+              <li>• Technical feasibility studies</li>
+              <li>• AI use-case evaluation</li>
+              <li>• Prototype architecture &amp; demonstrators</li>
+              <li>• Technology benchmarking</li>
+              <li>• Product concept validation</li>
+            </ul>
+            <p class="mt-4 border-t border-slate-800 pt-3 text-[11px] text-slate-400">
+              <strong class="text-slate-200">Ideal for:</strong> Startups, product companies &amp; innovation teams.
+            </p>
+          </div>
+
+          <!-- Service 4 -->
+          <div class="glass-card rounded-2xl p-6">
+            <div class="font-mono text-xs text-accent-cyan">04</div>
+            <h3 class="mt-2 text-base font-bold text-white">Embedded Product Engineering</h3>
+            <ul class="mt-3 space-y-1.5 text-xs leading-relaxed text-slate-300">
+              <li>• System architecture consulting</li>
+              <li>• Embedded software design reviews</li>
+              <li>• Camera and video architecture</li>
+              <li>• Hardware-software integration strategy</li>
+              <li>• Performance, latency &amp; validation planning</li>
+            </ul>
+          </div>
+
+          <!-- Service 5 -->
+          <div class="glass-card rounded-2xl p-6">
+            <div class="font-mono text-xs text-accent-blue">05</div>
+            <h3 class="mt-2 text-base font-bold text-white">Technical Product Consulting</h3>
+            <ul class="mt-3 space-y-1.5 text-xs leading-relaxed text-slate-300">
+              <li>• Technical requirements definition</li>
+              <li>• Product feasibility &amp; architecture decisions</li>
+              <li>• Product roadmap support</li>
+              <li>• Technology selection &amp; supplier evaluation</li>
+              <li>• Cross-functional engineering coordination</li>
+            </ul>
+          </div>
+
+          <!-- Service 6 -->
+          <div class="glass-card rounded-2xl p-6">
+            <div class="font-mono text-xs text-accent-cyan">06</div>
+            <h3 class="mt-2 text-base font-bold text-white">Automotive &amp; Intelligent Mobility</h3>
+            <ul class="mt-3 space-y-1.5 text-xs leading-relaxed text-slate-300">
+              <li>• Camera-based vehicle features</li>
+              <li>• Surround-view &amp; video recording architecture</li>
+              <li>• Operator assistance concepts</li>
+              <li>• AI-enabled mobility prototypes</li>
+              <li>• Embedded vision integration</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="mt-8 rounded-xl border border-slate-800 bg-navy-950/70 px-4 py-3 text-xs text-slate-400">
+          <strong class="text-slate-200">Note:</strong> Services are proposed areas for independent collaboration. Availability and scope are subject to discussion and applicable professional obligations.
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. INDUSTRIES -->
+    <section id="industries" class="reveal border-b border-slate-800/60 py-16 sm:py-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="max-w-2xl">
+          <p class="font-mono text-xs font-semibold uppercase tracking-widest text-accent-blue">Collaboration Focus</p>
+          <h2 class="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">
+            Industries I Am Interested In
+          </h2>
+          <p class="mt-3 text-sm text-slate-400">
+            Open to exploring technical collaborations where embedded computing, vision, and practical AI create real product value.
+          </p>
+        </div>
+
+        <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div class="glass-card flex items-center gap-3.5 rounded-xl p-4">
+            <i data-lucide="factory" class="h-5 w-5 shrink-0 text-accent-blue"></i>
+            <span class="text-sm font-medium text-slate-100">Industrial Automation</span>
+          </div>
+          <div class="glass-card flex items-center gap-3.5 rounded-xl p-4">
+            <i data-lucide="bot" class="h-5 w-5 shrink-0 text-accent-cyan"></i>
+            <span class="text-sm font-medium text-slate-100">Robotics and Autonomous Systems</span>
+          </div>
+          <div class="glass-card flex items-center gap-3.5 rounded-xl p-4">
+            <i data-lucide="navigation" class="h-5 w-5 shrink-0 text-accent-blue"></i>
+            <span class="text-sm font-medium text-slate-100">Automotive and Electric Mobility</span>
+          </div>
+          <div class="glass-card flex items-center gap-3.5 rounded-xl p-4">
+            <i data-lucide="scan-eye" class="h-5 w-5 shrink-0 text-accent-cyan"></i>
+            <span class="text-sm font-medium text-slate-100">Intelligent Manufacturing</span>
+          </div>
+          <div class="glass-card flex items-center gap-3.5 rounded-xl p-4">
+            <i data-lucide="circuit-board" class="h-5 w-5 shrink-0 text-accent-blue"></i>
+            <span class="text-sm font-medium text-slate-100">Embedded Electronics</span>
+          </div>
+          <div class="glass-card flex items-center gap-3.5 rounded-xl p-4">
+            <i data-lucide="radio" class="h-5 w-5 shrink-0 text-accent-cyan"></i>
+            <span class="text-sm font-medium text-slate-100">Smart Equipment and IoT</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. HOW I WORK & WHAT MAKES ME DIFFERENT -->
+    <section id="process" class="reveal border-b border-slate-800/60 bg-navy-900/35 py-16 sm:py-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <!-- How I Work -->
+        <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div>
+            <p class="font-mono text-xs font-semibold uppercase tracking-widest text-accent-blue">How I Work</p>
+            <h2 class="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">
+              Start Small. Validate Quickly. Engineer for Real-World Constraints.
+            </h2>
+          </div>
+        </div>
+
+        <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div class="glass-card rounded-2xl p-6">
+            <span class="font-mono text-lg font-bold text-accent-blue">01.</span>
+            <h3 class="mt-2 text-base font-bold text-white">Discover</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-300">
+              Understand the product, business challenge, and technical constraints.
+            </p>
+          </div>
+          <div class="glass-card rounded-2xl p-6">
+            <span class="font-mono text-lg font-bold text-accent-cyan">02.</span>
+            <h3 class="mt-2 text-base font-bold text-white">Evaluate</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-300">
+              Assess feasibility, architecture, risks, and expected outcomes.
+            </p>
+          </div>
+          <div class="glass-card rounded-2xl p-6">
+            <span class="font-mono text-lg font-bold text-accent-blue">03.</span>
+            <h3 class="mt-2 text-base font-bold text-white">Prototype</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-300">
+              Develop or coordinate a focused proof of concept with measurable objectives.
+            </p>
+          </div>
+          <div class="glass-card rounded-2xl p-6">
+            <span class="font-mono text-lg font-bold text-accent-cyan">04.</span>
+            <h3 class="mt-2 text-base font-bold text-white">Evolve</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-300">
+              Support technical refinement, integration planning, and next-stage product development.
+            </p>
+          </div>
+        </div>
+
+        <!-- What Makes Me Different -->
+        <div class="mt-16">
+          <p class="font-mono text-xs font-semibold uppercase tracking-widest text-accent-cyan">What Makes Me Different</p>
+          <h2 class="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">
+            Engineering Depth Meets Product Thinking
+          </h2>
+
+          <div class="mt-8 grid gap-5 sm:grid-cols-2">
+            <div class="glass-card rounded-2xl p-6">
+              <h3 class="text-base font-semibold text-white">Real Embedded Systems Experience</h3>
+              <p class="mt-2 text-sm leading-relaxed text-slate-300">
+                Understanding the constraints involved in deploying technology on actual hardware—latency, compute, memory, and integration realities.
+              </p>
+            </div>
+            <div class="glass-card rounded-2xl p-6">
+              <h3 class="text-base font-semibold text-white">Camera and Video Expertise</h3>
+              <p class="mt-2 text-sm leading-relaxed text-slate-300">
+                Experience across camera integration, video processing pipelines, recording architectures, and visualization systems.
+              </p>
+            </div>
+            <div class="glass-card rounded-2xl p-6">
+              <h3 class="text-base font-semibold text-white">AI Innovation Mindset</h3>
+              <p class="mt-2 text-sm leading-relaxed text-slate-300">
+                Interest and practical innovation experience in applying advanced AI and vision-language reasoning to intelligent systems.
+              </p>
+            </div>
+            <div class="glass-card rounded-2xl p-6">
+              <h3 class="text-base font-semibold text-white">Product-Oriented Approach</h3>
+              <p class="mt-2 text-sm leading-relaxed text-slate-300">
+                Ability to connect technical decisions with customer needs, feasibility, and meaningful product value.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. PERSONAL INTERESTS & INNOVATION -->
+    <section id="interests" class="reveal border-b border-slate-800/60 py-16 sm:py-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="grid items-start gap-8 lg:grid-cols-12">
+          <div class="lg:col-span-6">
+            <p class="font-mono text-xs font-semibold uppercase tracking-widest text-accent-blue">Innovation &amp; Interests</p>
+            <h2 class="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">
+              What Drives Me
+            </h2>
+            <p class="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
+              I am passionate about exploring emerging technologies and turning promising ideas into working systems. I particularly enjoy brainstorming ideas, collaborating with driven engineering teams, and creating demonstrations that make complex technology understandable.
+            </p>
+            <p class="mt-3 text-sm leading-relaxed text-slate-300">
+              I have also contributed to patented innovations with my team.
+            </p>
+          </div>
+
+          <div class="lg:col-span-6">
+            <div class="glass-card rounded-2xl p-6">
+              <p class="font-mono text-xs uppercase tracking-wider text-slate-400">Areas of Exploration</p>
+              <div class="mt-4 flex flex-wrap gap-2">
+                <span class="rounded-lg border border-slate-700/80 bg-navy-950 px-3 py-1.5 text-xs font-medium text-slate-200">Artificial Intelligence</span>
+                <span class="rounded-lg border border-slate-700/80 bg-navy-950 px-3 py-1.5 text-xs font-medium text-slate-200">Computer Vision</span>
+                <span class="rounded-lg border border-slate-700/80 bg-navy-950 px-3 py-1.5 text-xs font-medium text-slate-200">Vision-Language Models</span>
+                <span class="rounded-lg border border-slate-700/80 bg-navy-950 px-3 py-1.5 text-xs font-medium text-slate-200">Intelligent Robotics</span>
+                <span class="rounded-lg border border-slate-700/80 bg-navy-950 px-3 py-1.5 text-xs font-medium text-slate-200">Autonomous Systems</span>
+                <span class="rounded-lg border border-slate-700/80 bg-navy-950 px-3 py-1.5 text-xs font-medium text-slate-200">Embedded Computing</span>
+                <span class="rounded-lg border border-slate-700/80 bg-navy-950 px-3 py-1.5 text-xs font-medium text-slate-200">Rapid Prototyping</span>
+                <span class="rounded-lg border border-slate-700/80 bg-navy-950 px-3 py-1.5 text-xs font-medium text-slate-200">Product Innovation</span>
+                <span class="rounded-lg border border-slate-700/80 bg-navy-950 px-3 py-1.5 text-xs font-medium text-slate-200">Technology Entrepreneurship</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. CONTACT & DIGITAL BUSINESS CARD HUB -->
+    <section id="contact" class="reveal py-16 sm:py-24">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="glass-card rounded-3xl p-7 sm:p-10">
+          <div class="grid items-center gap-8 lg:grid-cols-12">
+            <div class="lg:col-span-7">
+              <p class="font-mono text-xs font-semibold uppercase tracking-widest text-accent-cyan">Contact</p>
+              <h2 class="mt-2 text-2xl font-bold tracking-tight text-white sm:text-4xl">
+                Let's Build Something Intelligent.
+              </h2>
+              <p class="mt-4 max-w-xl text-sm leading-relaxed text-slate-300 sm:text-base">
+                Exploring an AI-powered product idea? Developing an embedded system? Looking for specialist technical expertise? Let's connect and explore how we might collaborate.
+              </p>
+
+              <div class="mt-7 flex flex-wrap gap-3">
+                <a id="btnLinkedIn" href="#contact" class="inline-flex items-center gap-2 rounded-xl bg-accent-blue px-4 py-2.5 text-sm font-semibold text-navy-950 transition hover:bg-accent-cyan">
+                  <i data-lucide="linkedin" class="h-4 w-4"></i>
+                  <span>Connect on LinkedIn</span>
+                </a>
+                <a id="btnEmail" href="#contact" class="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-navy-950 px-4 py-2.5 text-sm font-semibold text-slate-100 transition hover:border-accent-blue/50 hover:text-white">
+                  <i data-lucide="mail" class="h-4 w-4 text-accent-blue"></i>
+                  <span>Send an Email</span>
+                </a>
+                <a id="btnWhatsApp" href="#contact" class="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-navy-950 px-4 py-2.5 text-sm font-semibold text-slate-100 transition hover:border-accent-cyan/50 hover:text-white">
+                  <i data-lucide="message-circle" class="h-4 w-4 text-accent-cyan"></i>
+                  <span>WhatsApp Me</span>
+                </a>
+                <button type="button" class="download-vcf-btn inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-navy-950 px-4 py-2.5 text-sm font-semibold text-slate-100 transition hover:border-slate-500 hover:text-white">
+                  <i data-lucide="user-plus" class="h-4 w-4 text-accent-blue"></i>
+                  <span>Download Contact (.vcf)</span>
+                </button>
+              </div>
+
+              <div id="optionalLinksRow" class="mt-4 flex flex-wrap items-center gap-4 text-xs text-slate-400"></div>
+            </div>
+
+            <!-- Quick Digital Card Preview -->
+            <div class="lg:col-span-5">
+              <div class="rounded-2xl border border-slate-700/70 bg-navy-950/90 p-6">
+                <div class="flex items-center justify-between">
+                  <span class="text-lg font-bold text-white">j<span class="text-accent-blue">.</span>ai</span>
+                  <span class="font-mono text-xs text-slate-400">Germany</span>
+                </div>
+                <p class="mt-2 text-sm font-semibold text-slate-100">Jai Vighneshwar Jayakumar</p>
+                <p class="mt-0.5 text-xs text-accent-blue">Embedded AI | Computer Vision | Intelligent Product Engineering</p>
+                <p class="mt-3 text-xs leading-relaxed text-slate-400">
+                  Open the interactive Digital Business Card to save the .vcf contact file or generate a QR code once your GitHub Pages URL is live.
+                </p>
+                <button type="button" id="openCardFooterBtn" class="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-accent-blue/40 bg-accent-blue/10 px-4 py-2.5 text-xs font-semibold text-accent-blue transition hover:bg-accent-blue/20">
+                  <i data-lucide="qr-code" class="h-4 w-4"></i>
+                  <span>Open Digital Business Card &amp; QR</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-800/80 bg-navy-950 py-8">
+    <div class="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-4 text-xs text-slate-400 sm:flex-row sm:items-center sm:px-6">
+      <div>
+        <span class="font-bold text-slate-200">j<span class="text-accent-blue">.</span>ai</span>
+        <span class="mx-2 text-slate-600">•</span>
+        <span>Jai Vighneshwar Jayakumar</span>
+        <span class="mx-2 text-slate-600">•</span>
+        <span>Germany</span>
+      </div>
+      <p class="max-w-xl leading-relaxed text-slate-500">
+        j.ai is a personal professional identity and exploratory consulting initiative. Not a registered company or endorsed by current or past employers.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Project Detail Modal -->
+  <div id="projectModal" role="dialog" aria-modal="true" aria-labelledby="projectModalTitle" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
+    <div class="max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-2xl border border-slate-700 bg-navy-900 p-6 shadow-2xl">
+      <div class="flex items-start justify-between gap-4 border-b border-slate-800 pb-4">
+        <div>
+          <p id="projectModalCategory" class="font-mono text-xs text-accent-cyan"></p>
+          <h3 id="projectModalTitle" class="mt-1 text-xl font-bold text-white"></h3>
+        </div>
+        <button type="button" id="closeProjectModal" aria-label="Close modal" class="rounded-lg p-1.5 text-slate-400 hover:bg-navy-800 hover:text-white">
+          <i data-lucide="x" class="h-5 w-5"></i>
+        </button>
+      </div>
+      <div id="projectModalBody" class="mt-4 space-y-4 text-sm text-slate-300"></div>
+    </div>
+  </div>
+
+  <!-- Digital Business Card & QR Modal -->
+  <div id="cardModal" role="dialog" aria-modal="true" aria-labelledby="cardModalTitle" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
+    <div class="max-h-[92vh] w-full max-w-md overflow-y-auto rounded-2xl border border-slate-700 bg-navy-900 p-6 shadow-2xl">
+      <div class="flex items-start justify-between gap-4 border-b border-slate-800 pb-4">
+        <div>
+          <div class="text-xl font-bold text-white">j<span class="text-accent-blue">.</span>ai</div>
+          <h3 id="cardModalTitle" class="mt-0.5 text-sm font-medium text-slate-300">Digital Business Card</h3>
+        </div>
+        <button type="button" id="closeCardModal" aria-label="Close digital business card" class="rounded-lg p-1.5 text-slate-400 hover:bg-navy-800 hover:text-white">
+          <i data-lucide="x" class="h-5 w-5"></i>
+        </button>
+      </div>
+
+      <div class="mt-5 space-y-4">
+        <div class="rounded-xl border border-slate-800 bg-navy-950 p-4">
+          <p class="text-base font-bold text-white">Jai Vighneshwar Jayakumar</p>
+          <p class="mt-0.5 text-xs font-medium text-accent-blue">Embedded AI | Computer Vision | Intelligent Product Engineering</p>
+          <p class="mt-1 text-xs text-slate-400">Location: Germany</p>
+        </div>
+
+        <!-- QR Code Container (Only generated for a stable public URL) -->
+        <div class="rounded-xl border border-slate-800 bg-navy-950 p-4 text-center">
+          <p class="font-mono text-[11px] uppercase tracking-wider text-slate-400">Website QR Code</p>
+          <div id="qrBox" class="mt-3 flex min-h-[168px] flex-col items-center justify-center rounded-lg bg-navy-900/60 p-3"></div>
+          <div class="mt-3 flex gap-2">
+            <input type="url" id="qrUrlInput" placeholder="https://username.github.io/j-ai/" class="w-full rounded-lg border border-slate-700 bg-navy-900 px-3 py-1.5 text-xs text-slate-100 placeholder-slate-500 focus:border-accent-blue focus:outline-none" />
+            <button type="button" id="generateQrBtn" class="shrink-0 rounded-lg bg-accent-blue px-3 py-1.5 text-xs font-semibold text-navy-950 hover:bg-accent-cyan">
+              Generate
+            </button>
+          </div>
+          <button type="button" id="downloadQrBtn" class="mt-2.5 hidden w-full items-center justify-center gap-1.5 rounded-lg border border-slate-700 bg-navy-900 px-3 py-2 text-xs font-medium text-slate-200 hover:border-accent-blue/50">
+            <i data-lucide="download" class="h-3.5 w-3.5 text-accent-blue"></i>
+            <span>Download QR Code (PNG)</span>
+          </button>
+        </div>
+
+        <button type="button" class="download-vcf-btn inline-flex w-full items-center justify-center gap-2 rounded-xl bg-accent-blue px-4 py-2.5 text-sm font-semibold text-navy-950 transition hover:bg-accent-cyan">
+          <i data-lucide="user-plus" class="h-4 w-4"></i>
+          <span>Save Contact (.vcf)</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" role="status" aria-live="polite" class="pointer-events-none fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-xl border border-accent-blue/40 bg-navy-900 px-4 py-3 text-xs font-medium text-slate-100 shadow-2xl"></div>
+
+  <script>
+    // =========================================================================
+    // SITE CONFIGURATION — Update your personal contact details & live URL here
+    // before pushing index.html to your GitHub Pages repository.
+    // =========================================================================
+    const SITE_CONFIG = {
+      fullName: "Jai Vighneshwar Jayakumar",
+      displayName: "Jai Vighneshwar",
+      brand: "j.ai",
+      headline: "Embedded AI | Computer Vision | Intelligent Product Engineering",
+      location: "Germany",
+      publishedUrl: "", // e.g. "https://yourusername.github.io/j-ai/"
+      linkedin: "",     // e.g. "https://www.linkedin.com/in/your-handle"
+      email: "",        // e.g. "jai@example.com"
+      phone: "",        // Optional: e.g. "+49 170 0000000"
+      whatsapp: "",     // Optional: digits with country code, e.g. "491700000000"
+      github: "",       // Optional: e.g. "https://github.com/yourusername"
+      portfolio: ""     // Optional: e.g. "https://..."
+    };
+
+    const PROJECTS = [
+      {
+        category: "AI Innovation | Computer Vision | Intelligent Mobility",
+        title: "AI-Enabled Map-Free Parking Exploration",
+        badge: "Innovation Demonstrator",
+        overview: "Exploration of an AI-enabled automotive parking demonstrator capable of interpreting unfamiliar parking environments using camera information and vision-language reasoning.",
+        pointsLabel: "Technical Concepts",
+        points: [
+          "Camera-based environmental perception & visual interpretation",
+          "Vision-language models for navigation intent & waypoint generation",
+          "Vehicle-cloud communication & integration with vehicle execution systems",
+          "Latency, performance evaluation & onboard vs. cloud AI trade-offs"
+        ],
+        involvement: "Technical and product steering of the innovation demonstrator, including coordination of AI capabilities, system integration, and demonstration objectives.",
+        note: "Presented strictly as an innovation demonstrator—not a commercially deployed or safety-certified production feature."
+      },
+      {
+        category: "Embedded Systems | Video Engineering",
+        title: "Automotive Drive Video Recorder",
+        badge: "Video Architecture",
+        overview: "Experience developing and owning automotive video recording capabilities involving camera streams, compression, storage, and connectivity.",
+        pointsLabel: "Technical Capabilities",
+        points: [
+          "Video encoding, decoding & continuous recording",
+          "Ring-buffer architecture & file-based management",
+          "Network video streaming, transfer & cloud connectivity",
+          "Embedded software integration"
+        ],
+        involvement: "Product ownership and architectural coordination across software, system, and customer-facing teams.",
+        note: "Relevant cross-industry applications include vehicle recording systems, fleet monitoring, industrial video recording, remote equipment monitoring, and intelligent camera products."
+      },
+      {
+        category: "Automotive Vision | Embedded Graphics",
+        title: "3D Surround View Systems",
+        badge: "Embedded Vision",
+        overview: "Technical leadership experience in automotive camera visualization and 3D Surround View systems.",
+        pointsLabel: "Areas of Expertise",
+        points: [
+          "Multi-camera systems & video processing pipelines",
+          "Embedded visualization & performance optimization",
+          "Software integration & system architecture"
+        ],
+        involvement: "Technical leadership, software architecture, system integration, and cross-functional engineering problem-solving.",
+        note: "Cross-industry relevance: commercial vehicles, industrial machinery, agricultural equipment, robotics, and operator assistance systems."
+      },
+      {
+        category: "Innovation | Prototyping | Product Strategy",
+        title: "Technology Demonstrations & Innovation",
+        badge: "Showcase Contributions",
+        overview: "Experience contributing to demonstrations and technical presentations associated with CES 2023, CES 2024, CES 2025, Bosch Experience Days, and automotive customer demonstrations.",
+        pointsLabel: "Key Strengths Emphasized",
+        points: [
+          "Rapid prototyping & technology evaluation",
+          "Product storytelling & technical demonstrations",
+          "Customer engagement & innovation communication"
+        ],
+        involvement: "Collaborative technical and demonstration contributions with engineering and product teams.",
+        note: "Shared as team-based demonstration contributions without claiming sole ownership."
+      }
+    ];
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.remove("hidden");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => toast.classList.add("hidden"), 3600);
+    }
+
+    function configureContactButtons() {
+      const btnLinkedIn = document.getElementById("btnLinkedIn");
+      const btnEmail = document.getElementById("btnEmail");
+      const btnWhatsApp = document.getElementById("btnWhatsApp");
+      const optionalRow = document.getElementById("optionalLinksRow");
+
+      if (SITE_CONFIG.linkedin) {
+        btnLinkedIn.href = SITE_CONFIG.linkedin;
+        btnLinkedIn.target = "_blank";
+        btnLinkedIn.rel = "noopener noreferrer";
+      } else {
+        btnLinkedIn.addEventListener("click", (e) => {
+          e.preventDefault();
+          showToast("Add your LinkedIn URL in SITE_CONFIG to activate this button.");
+        });
+      }
+
+      if (SITE_CONFIG.email) {
+        btnEmail.href = "mailto:" + SITE_CONFIG.email;
+      } else {
+        btnEmail.addEventListener("click", (e) => {
+          e.preventDefault();
+          showToast("Add your personal email in SITE_CONFIG to activate this button.");
+        });
+      }
+
+      if (SITE_CONFIG.whatsapp) {
+        const cleanDigits = SITE_CONFIG.whatsapp.replace(/[^\d]/g, "");
+        btnWhatsApp.href = "https://wa.me/" + cleanDigits;
+        btnWhatsApp.target = "_blank";
+        btnWhatsApp.rel = "noopener noreferrer";
+      } else {
+        btnWhatsApp.addEventListener("click", (e) => {
+          e.preventDefault();
+          showToast("Add your WhatsApp number in SITE_CONFIG to activate this button.");
+        });
+      }
+
+      const extras = [];
+      if (SITE_CONFIG.github) {
+        extras.push(`<a href="${SITE_CONFIG.github}" target="_blank" rel="noopener noreferrer" class="hover:text-accent-blue transition">GitHub</a>`);
+      }
+      if (SITE_CONFIG.portfolio) {
+        extras.push(`<a href="${SITE_CONFIG.portfolio}" target="_blank" rel="noopener noreferrer" class="hover:text-accent-blue transition">Portfolio</a>`);
+      }
+      if (SITE_CONFIG.phone) {
+        extras.push(`<a href="tel:${SITE_CONFIG.phone}" class="hover:text-accent-blue transition">${SITE_CONFIG.phone}</a>`);
+      }
+      optionalRow.innerHTML = extras.join('<span class="text-slate-600">•</span>');
+    }
+
+    function downloadVCard() {
+      const lines = [
+        "BEGIN:VCARD",
+        "VERSION:3.0",
+        `N:Jayakumar;Jai Vighneshwar;;;`,
+        `FN:${SITE_CONFIG.fullName}`,
+        `ORG:${SITE_CONFIG.brand}`,
+        `TITLE:${SITE_CONFIG.headline}`,
+        `ADR;TYPE=WORK:;;;${SITE_CONFIG.location};;;`
+      ];
+      if (SITE_CONFIG.email) lines.push(`EMAIL;TYPE=INTERNET:${SITE_CONFIG.email}`);
+      if (SITE_CONFIG.phone) lines.push(`TEL;TYPE=CELL:${SITE_CONFIG.phone}`);
+      if (SITE_CONFIG.publishedUrl) lines.push(`URL:${SITE_CONFIG.publishedUrl}`);
+      if (SITE_CONFIG.linkedin) lines.push(`URL;TYPE=LinkedIn:${SITE_CONFIG.linkedin}`);
+      lines.push("NOTE:j.ai — Embedded AI | Computer Vision | Intelligent Product Engineering");
+      lines.push("END:VCARD");
+
+      const blob = new Blob([lines.join("\r\n")], { type: "text/vcard;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Jai_Vighneshwar_j_ai.vcf";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("Contact card (.vcf) downloaded.");
+    }
+
+    function isStablePublicUrl(url) {
+      if (!url) return false;
+      try {
+        const parsed = new URL(url);
+        const host = parsed.hostname.toLowerCase();
+        if (parsed.protocol !== "https:") return false;
+        if (host === "localhost" || host === "127.0.0.1" || host.endsWith(".local")) return false;
+        return true;
+      } catch {
+        return false;
+      }
+    }
+
+    function renderQrForUrl(url) {
+      const qrBox = document.getElementById("qrBox");
+      const downloadBtn = document.getElementById("downloadQrBtn");
+      qrBox.innerHTML = "";
+
+      if (!isStablePublicUrl(url)) {
+        downloadBtn.classList.add("hidden");
+        downloadBtn.classList.remove("inline-flex");
+        qrBox.innerHTML = `
+          <p class="max-w-xs text-xs leading-relaxed text-slate-400">
+            No temporary or placeholder QR generated. Once hosted on GitHub Pages (or entered below), your scannable QR code will appear here.
+          </p>
+        `;
+        return;
+      }
+
+      const holder = document.createElement("div");
+      holder.className = "rounded-lg bg-white p-2.5";
+      qrBox.appendChild(holder);
+
+      if (typeof QRCode === "function") {
+        new QRCode(holder, {
+          text: url,
+          width: 144,
+          height: 144,
+          colorDark: "#0B1220",
+          colorLight: "#FFFFFF",
+          correctLevel: QRCode.CorrectLevel.M
+        });
+        downloadBtn.classList.remove("hidden");
+        downloadBtn.classList.add("inline-flex");
+      }
+    }
+
+    function initModals() {
+      const projectModal = document.getElementById("projectModal");
+      const cardModal = document.getElementById("cardModal");
+
+      document.querySelectorAll(".project-detail-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const p = PROJECTS[Number(btn.dataset.project)];
+          document.getElementById("projectModalCategory").textContent = p.category;
+          document.getElementById("projectModalTitle").textContent = p.title;
+          document.getElementById("projectModalBody").innerHTML = `
+            <p class="leading-relaxed">${p.overview}</p>
+            <div>
+              <h4 class="font-mono text-xs uppercase tracking-wider text-accent-blue">${p.pointsLabel}</h4>
+              <ul class="mt-2 space-y-1.5 text-slate-200">
+                ${p.points.map((pt) => `<li>• ${pt}</li>`).join("")}
+              </ul>
+            </div>
+            <div>
+              <h4 class="font-mono text-xs uppercase tracking-wider text-accent-cyan">Involvement</h4>
+              <p class="mt-1 leading-relaxed">${p.involvement}</p>
+            </div>
+            <div class="rounded-xl border border-slate-800 bg-navy-950 p-3 text-xs text-slate-400">
+              ${p.note}
+            </div>
+          `;
+          projectModal.classList.remove("hidden");
+          projectModal.classList.add("flex");
+        });
+      });
+
+      document.getElementById("closeProjectModal").addEventListener("click", () => {
+        projectModal.classList.add("hidden");
+        projectModal.classList.remove("flex");
+      });
+      projectModal.addEventListener("click", (e) => {
+        if (e.target === projectModal) {
+          projectModal.classList.add("hidden");
+          projectModal.classList.remove("flex");
+        }
+      });
+
+      const openCard = () => {
+        const input = document.getElementById("qrUrlInput");
+        const detectedLiveUrl = SITE_CONFIG.publishedUrl || (
+          window.location.protocol === "https:" && window.location.hostname.includes("github.io")
+            ? window.location.href.split("#")[0]
+            : ""
+        );
+        if (detectedLiveUrl && !input.value) input.value = detectedLiveUrl;
+        renderQrForUrl(input.value.trim());
+        cardModal.classList.remove("hidden");
+        cardModal.classList.add("flex");
+      };
+
+      ["openCardHeaderBtn", "openCardHeroBtn", "openCardMiniBtn", "openCardFooterBtn"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener("click", openCard);
+      });
+
+      document.getElementById("closeCardModal").addEventListener("click", () => {
+        cardModal.classList.add("hidden");
+        cardModal.classList.remove("flex");
+      });
+      cardModal.addEventListener("click", (e) => {
+        if (e.target === cardModal) {
+          cardModal.classList.add("hidden");
+          cardModal.classList.remove("flex");
+        }
+      });
+
+      document.getElementById("generateQrBtn").addEventListener("click", () => {
+        const val = document.getElementById("qrUrlInput").value.trim();
+        if (!isStablePublicUrl(val)) {
+          showToast("Please enter a valid public https:// URL (e.g. your GitHub Pages URL).");
+          renderQrForUrl("");
+          return;
+        }
+        renderQrForUrl(val);
+        showToast("QR code generated for your published URL.");
+      });
+
+      document.getElementById("downloadQrBtn").addEventListener("click", () => {
+        const canvas = document.querySelector("#qrBox canvas");
+        const img = document.querySelector("#qrBox img");
+        let dataUrl = "";
+        if (canvas) dataUrl = canvas.toDataURL("image/png");
+        else if (img) dataUrl = img.src;
+        if (!dataUrl) return;
+        const a = document.createElement("a");
+        a.href = dataUrl;
+        a.download = "j-ai-website-qr.png";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+      });
+    }
+
+    function initInteractions() {
+      const mobileBtn = document.getElementById("mobileMenuBtn");
+      const mobileMenu = document.getElementById("mobileMenu");
+      mobileBtn.addEventListener("click", () => {
+        const expanded = mobileMenu.classList.toggle("hidden") === false;
+        mobileBtn.setAttribute("aria-expanded", String(expanded));
+      });
+      document.querySelectorAll(".mobile-nav-link").forEach((link) => {
+        link.addEventListener("click", () => {
+          mobileMenu.classList.add("hidden");
+          mobileBtn.setAttribute("aria-expanded", "false");
+        });
+      });
+
+      const toggleAboutBtn = document.getElementById("toggleAboutBtn");
+      const detailedAbout = document.getElementById("detailedAbout");
+      const toggleAboutLabel = document.getElementById("toggleAboutLabel");
+      const toggleAboutIcon = document.getElementById("toggleAboutIcon");
+      toggleAboutBtn.addEventListener("click", () => {
+        const isOpen = detailedAbout.classList.toggle("hidden") === false;
+        toggleAboutBtn.setAttribute("aria-expanded", String(isOpen));
+        toggleAboutLabel.textContent = isOpen ? "Hide full career narrative" : "Read full career narrative";
+        toggleAboutIcon.style.transform = isOpen ? "rotate(180deg)" : "rotate(0deg)";
+      });
+
+      document.querySelectorAll(".download-vcf-btn").forEach((btn) => {
+        btn.addEventListener("click", downloadVCard);
+      });
+
+      // Scroll reveal
+      const reveals = document.querySelectorAll(".reveal");
+      if ("IntersectionObserver" in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+        reveals.forEach((el) => io.observe(el));
+      } else {
+        reveals.forEach((el) => el.classList.add("visible"));
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      if (window.lucide) window.lucide.createIcons();
+      configureContactButtons();
+      initModals();
+      initInteractions();
+    });
+  </script>
+</body>
+</html>
+```
